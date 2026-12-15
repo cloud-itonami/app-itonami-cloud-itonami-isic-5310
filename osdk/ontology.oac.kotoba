@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5310
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.postalopsisic5310.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5310")
+  (:iri-base "https://itonami.cloud/ns/postal-ops-isic-5310#")
+
+  (class :postal-ops-isic-5310/MailItem
+    (:extends [:kotoba/Resource])
+    (:implements [:postal-ops-isic-5310/DomainGovernedArtifact])
+    (:primary-key :postal-ops-isic-5310/entityId)
+    (:required [:postal-ops-isic-5310/entityId :postal-ops-isic-5310/trackingCode :postal-ops-isic-5310/originPostOffice :postal-ops-isic-5310/destinationPostOffice :postal-ops-isic-5310/itemWeightGrams :postal-ops-isic-5310/intakeTimestamp :postal-ops-isic-5310/deliveryStatus])
+    (:invariant "Any MailItem with privacySealed=true must not expose recipient address or content metadata to non-authorized facility personnel.")
+    (:meaning "Governance invariant ensuring privacy and confidentiality of correspondence"))
+
+  (class :postal-ops-isic-5310/SortingFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:postal-ops-isic-5310/DomainGovernedArtifact])
+    (:primary-key :postal-ops-isic-5310/entityId)
+    (:required [:postal-ops-isic-5310/entityId :postal-ops-isic-5310/facilityCode :postal-ops-isic-5310/facilityName :postal-ops-isic-5310/regionCode :postal-ops-isic-5310/dailyCapacityItems :postal-ops-isic-5310/operationalStatus :postal-ops-isic-5310/lastInspectionDate])
+    (:invariant "The total daily intake across all MailItems processed at a SortingFacility must not exceed dailyCapacityItems.")
+    (:meaning "Operational governor enforcing throughput limits"))
+
+  (class :postal-ops-isic-5310/DeliveryRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:postal-ops-isic-5310/DomainGovernedArtifact])
+    (:primary-key :postal-ops-isic-5310/entityId)
+    (:required [:postal-ops-isic-5310/entityId :postal-ops-isic-5310/routeCode :postal-ops-isic-5310/routeDescription :postal-ops-isic-5310/assignedCarrierId :postal-ops-isic-5310/estimatedDurationMinutes :postal-ops-isic-5310/coverageArea :postal-ops-isic-5310/isActive])
+    (:invariant "A VendorProcurement record must have complianceStatus=COMPLIANT before any SortingEquipment under its coverage may be marked operational.")
+    (:meaning "Procurement compliance enforcement"))
+
+  (class :postal-ops-isic-5310/SortingEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:postal-ops-isic-5310/DomainGovernedArtifact])
+    (:primary-key :postal-ops-isic-5310/entityId)
+    (:required [:postal-ops-isic-5310/entityId :postal-ops-isic-5310/equipmentId :postal-ops-isic-5310/equipmentType :postal-ops-isic-5310/installedDate :postal-ops-isic-5310/maintenanceDueDate :postal-ops-isic-5310/operationalEfficiency :postal-ops-isic-5310/isOperational])
+    (:invariant "A DeliveryRoute must have a non-null assignedCarrierId before isActive is set to true.")
+    (:meaning "Delivery route assignment constraint"))
+
+  (class :postal-ops-isic-5310/VendorProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:postal-ops-isic-5310/DomainGovernedArtifact])
+    (:primary-key :postal-ops-isic-5310/entityId)
+    (:required [:postal-ops-isic-5310/entityId :postal-ops-isic-5310/procurementId :postal-ops-isic-5310/vendorName :postal-ops-isic-5310/contractValueYen :postal-ops-isic-5310/contractStart :postal-ops-isic-5310/contractEnd :postal-ops-isic-5310/complianceStatus])
+    (:invariant "A SecurityConcernFlag with isResolved=true must have a non-null resolvedTimestamp that is after raisedTimestamp.")
+    (:meaning "Audit ledger for security concern lifecycle"))
+
+  (class :postal-ops-isic-5310/SecurityConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:postal-ops-isic-5310/DomainGovernedArtifact])
+    (:primary-key :postal-ops-isic-5310/entityId)
+    (:required [:postal-ops-isic-5310/entityId :postal-ops-isic-5310/flagId :postal-ops-isic-5310/severityLevel :postal-ops-isic-5310/concernType :postal-ops-isic-5310/raisedTimestamp :postal-ops-isic-5310/resolvedTimestamp :postal-ops-isic-5310/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A flag raised when a mail item or facility operation triggers a suspected security or privacy concern requiring investigation."))
+
+  (relation :postal-ops-isic-5310/mailItemProcessedAtFacility
+    (:from :postal-ops-isic-5310/MailItem)
+    (:to :postal-ops-isic-5310/SortingFacility)
+    (:foreign-key :postal-ops-isic-5310/entityId))
+
+  (relation :postal-ops-isic-5310/deliveryRouteAssignedToFacility
+    (:from :postal-ops-isic-5310/DeliveryRoute)
+    (:to :postal-ops-isic-5310/SortingFacility)
+    (:foreign-key :postal-ops-isic-5310/entityId))
+
+  (relation :postal-ops-isic-5310/sortingEquipmentInstalledAtFacility
+    (:from :postal-ops-isic-5310/SortingEquipment)
+    (:to :postal-ops-isic-5310/SortingFacility)
+    (:foreign-key :postal-ops-isic-5310/entityId))
+
+  (relation :postal-ops-isic-5310/vendorProcurementCoversEquipment
+    (:from :postal-ops-isic-5310/VendorProcurement)
+    (:to :postal-ops-isic-5310/SortingEquipment)
+    (:foreign-key :postal-ops-isic-5310/entityId))
+
+  (relation :postal-ops-isic-5310/securityConcernRaisedOnMailItem
+    (:from :postal-ops-isic-5310/SecurityConcernFlag)
+    (:to :postal-ops-isic-5310/MailItem)
+    (:foreign-key :postal-ops-isic-5310/entityId))
+
+  (action :postal-ops-isic-5310/register-mail-item-intake
+    (:target :postal-ops-isic-5310/MailItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new mail item at intake with tracking code, origin/destination, weight, and privacy-sealed status."))
+
+  (action :postal-ops-isic-5310/update-delivery-status
+    (:target :postal-ops-isic-5310/MailItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance or update the delivery status of a mail item through the postal network."))
+
+  (action :postal-ops-isic-5310/flag-security-concern
+    (:target :postal-ops-isic-5310/SecurityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a security or privacy concern flag on a mail item or facility operation for investigation."))
+
+  (action :postal-ops-isic-5310/schedule-equipment-maintenance
+    (:target :postal-ops-isic-5310/SortingEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set or update the maintenance due date and operational efficiency for a sorting equipment unit."))
+
+  (action :postal-ops-isic-5310/activate-delivery-route
+    (:target :postal-ops-isic-5310/DeliveryRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or deactivate a delivery route and assign a carrier."))
+
+)
