@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-531-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5310",
+  "ontologySha256": "88707f29be38bb8071835a8a4cb91c9c2ca75a6fdf390744a14adc82d640328f",
+  "ontologyMetadataSha256": "f29742ab7d8fc63ff4bc35e25a9b8ebf758c2741a151468875c6fc7510a09405",
+  "sdkTreeSha256": "caab0c4c7f915faf064c8ecf2b8160635eeda3bc998a91775ddc34fe7517b0bd",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c1721e60631ef506e487d404398d575c7b0e67993e86e90cb5e69a8d0408c022"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ea3459ce93db5f4c26f7a434611047cf81f502705444a16e189f26a779fcbf67"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8629a22f1e40f497cb15ea2493b1079ebb0fa3aabbe80df8880f923f33090654"
+    },
+    {
+      "path": "sdk/ontology/actions/activateDeliveryRoute.ts",
+      "sha256": "4dda762e101b7ae3fec64c12ac44561e3f00b73f006da0fad338ac9a2fd5a066"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSecurityConcern.ts",
+      "sha256": "cd369cf68404087b3151f3ec521f9558263e2b2e8e1f20c834e8123293888792"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMailItemIntake.ts",
+      "sha256": "a75ff1beb4f8fca4f0c0f6f13b2a951d57eb97e3cbd749e05f56d3d8f1a62ae2"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "7f3c0904775986b75c4aaf0db98ff8ce5f4892184b4f1127c4e661fc0ba3fb60"
+    },
+    {
+      "path": "sdk/ontology/actions/updateDeliveryStatus.ts",
+      "sha256": "8188e1006a32605f7b4f0acc28e9b1c9983882245939dd98e93b0e0625027d17"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0d50e057867ec29f72ca13a9b5d0732703c160827724a4fafd96b8012cc5fe4e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ad90c3a676bc15b1290dc5af24d6903fa7b528bc0d63d60384e81383f7974b52"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRoute.ts",
+      "sha256": "0884d31b9e9ace7327c194f6887bddc0cfb8436c9c9a721b35c063020491ac95"
+    },
+    {
+      "path": "sdk/ontology/objects/MailItem.ts",
+      "sha256": "aefef1ba96a9a9420fbfd59cefa59bd6f7a2516073ff5ab8e2b4f972521a923c"
+    },
+    {
+      "path": "sdk/ontology/objects/SecurityConcernFlag.ts",
+      "sha256": "306febe648d235beaf9f076085c849d9b07d90a72e5603ce0afeb13aac61cfbd"
+    },
+    {
+      "path": "sdk/ontology/objects/SortingEquipment.ts",
+      "sha256": "0a419bdc59be78c64f0acf4a47b047091eb301b447551b9651fae67539ff89bc"
+    },
+    {
+      "path": "sdk/ontology/objects/SortingFacility.ts",
+      "sha256": "b998c3df1f94459dcbbae2060bf88dbd56f8877bf80265f5c492a1824d6ca545"
+    },
+    {
+      "path": "sdk/ontology/objects/VendorProcurement.ts",
+      "sha256": "84cead45b344b56a4d7a1424cd1ca2f96d481934a99ac2b52c6d0f6a28e72c00"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
